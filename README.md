@@ -3,9 +3,9 @@
 
 ForensiX is a database-driven web application built for a DBMS project. It brings case records, people, locations, evidence, forensic examinations and investigation activity into one structured workspace, with SQL-based tools for finding potentially related cases.
 
-The project was developed by a three-member team using **Python Flask, Jinja2 and MySQL 8.0**. The focus was to apply DBMS concepts in a working application: relational modelling, constraints, transactions, stored procedures, triggers, views, indexes and audit history.
+The project was developed by a three-member team using **Python Flask, Jinja2 and MySQL 8.0**. The focus was not only to build the screens, but to apply DBMS concepts in a working application: relational modelling, constraints, transactions, stored procedures, triggers, views, indexes and audit history.
 
-> **Project status:** Academic prototype. The screenshots show the working application interface. This is not a production police information system or a live multi-station deployment.
+> **Project status:** Academic prototype. The screenshots show the working application interface. They do not represent a production police information system or a live multi-station deployment.
 
 ---
 
@@ -13,7 +13,7 @@ The project was developed by a three-member team using **Python Flask, Jinja2 an
 
 | Area | What it does |
 |---|---|
-| **Case management** | Register cases, update details, set priority and status, and search existing records. |
+| **Case management** | Register cases, update case details, set priority and status, and search existing records. |
 | **People & roles** | Link people to cases as suspects, victims, witnesses or investigators. |
 | **Evidence** | Record evidence details and track its lifecycle. |
 | **Chain of custody** | Keep a history of evidence transfers, handlers, timestamps and notes. |
@@ -24,13 +24,14 @@ The project was developed by a three-member team using **Python Flask, Jinja2 an
 
 ## Screenshots
 
-The screenshots below show the main screens from the project. Add the supplied `docs/screenshots/` folder to this repository to display the gallery.
+The screenshots below show the main screens from the project.
 
 ### Home and sign-in
 
 <p align="center">
   <img src="docs/screenshots/01-home-dashboard.jpg" alt="ForensiX home dashboard" width="100%">
 </p>
+
 <p align="center">
   <img src="docs/screenshots/02-login-screen.jpg" alt="ForensiX sign-in screen" width="100%">
 </p>
@@ -40,6 +41,7 @@ The screenshots below show the main screens from the project. Add the supplied `
 <p align="center">
   <img src="docs/screenshots/03-investigation-desk.jpg" alt="Investigation Desk with case filters" width="100%">
 </p>
+
 <p align="center">
   <img src="docs/screenshots/04-case-results.jpg" alt="Case records table" width="100%">
 </p>
@@ -49,6 +51,7 @@ The screenshots below show the main screens from the project. Add the supplied `
 <p align="center">
   <img src="docs/screenshots/07-register-case.jpg" alt="Register a new case form" width="100%">
 </p>
+
 <p align="center">
   <img src="docs/screenshots/08-case-details.jpg" alt="Case details page" width="100%">
 </p>
@@ -58,29 +61,31 @@ The screenshots below show the main screens from the project. Add the supplied `
 <p align="center">
   <img src="docs/screenshots/05-analytics-overview.jpg" alt="Crime analytics overview" width="100%">
 </p>
+
 <p align="center">
   <img src="docs/screenshots/06-analytics-breakdown.jpg" alt="Crime type and yearly breakdown" width="100%">
 </p>
+
 <p align="center">
   <img src="docs/screenshots/09-connection-finder.jpg" alt="Connection Finder results" width="100%">
 </p>
 
 ---
 
-## Investigation workflow
+## How an investigation moves through ForensiX
 
 1. **Record the case.** An investigator creates a case with its number, title, crime type, incident date, priority and status.
 2. **Add related information.** The case can be linked to an incident location, people and initial evidence.
 3. **Keep the record current.** People, evidence, forensic information, digital-file metadata, timeline events and investigation tasks are stored in their own related tables.
 4. **Track evidence handling.** Custody transfers are recorded with the involved users, transfer time and notes.
-5. **Review possible links.** Connection Finder returns candidate cases and a score for investigator review.
+5. **Review possible links.** The Connection Finder returns candidate cases and a score that can be reviewed by an investigator.
 6. **Use the analytics page.** Source-dataset summaries provide a broader view of the imported Chicago records.
 
-The case record is the central point of the workflow. Related details are stored separately and brought together on the case page.
+The case record is the central point of the workflow. Related details are stored separately and brought together when the case page is displayed.
 
 ## Connection Finder
 
-Connection Finder is a **rule-based SQL feature**, not an AI or machine-learning model. It calls a database procedure to find candidate cases and calculate a similarity score.
+Connection Finder is a **rule-based SQL feature**, not an AI or machine-learning model. It runs a database procedure to find candidate cases and calculate a similarity score.
 
 The current Review 2 interface uses these rules:
 
@@ -91,7 +96,7 @@ The current Review 2 interface uses these rules:
 | Incident date within the selected seven-day window | 10 |
 | **Maximum score** | **50** |
 
-The score helps prioritise records for review. It is **not proof** that two incidents are connected. The current web score does not include suspect or evidence overlap, even though those were considered in the broader project design.
+The score is a way to prioritise records for review. It is **not proof** that two incidents are connected. The current web score does not include suspect or evidence overlap, even though those were considered in the broader project design.
 
 When a candidate is saved, the relationship is stored against the two case records. The application also checks for an existing pair to avoid saving the same link twice.
 
@@ -106,7 +111,7 @@ The database is organised around approximately **15 relational tables**, grouped
 | Investigation activity | `CASE_TIMELINE`, `INVESTIGATION_TASKS`, `CASE_RELATIONSHIPS` |
 | Auditing | `AUDIT_LOGS` |
 
-The schema uses primary keys, foreign keys, composite keys on junction tables, uniqueness and check constraints, and referential-integrity rules. Junction tables handle many-to-many links such as cases-to-people and cases-to-locations. Evidence has related custody, forensic-test and digital-file records.
+The schema uses primary keys, foreign keys, composite keys on junction tables, uniqueness and check constraints, and referential-integrity rules. Junction tables handle many-to-many links such as cases-to-people and cases-to-locations. Evidence has its own related custody, forensic-test and digital-file records.
 
 ### DBMS concepts applied
 
@@ -122,15 +127,18 @@ A transactional case-creation test was also used during review: a deliberately d
 
 ## Data used in analytics
 
-The analytics module reads from a separate `CHICAGO_CRIME_DATA` source table. The project includes a downloader for the [City of Chicago crime dataset](https://data.cityofchicago.org/resource/ijzp-q8t2.json).
+The analytics module reads from a separate `CHICAGO_CRIME_DATA` source table. The project includes a downloader for the City of Chicago crime dataset:
 
+- **Source:** [City of Chicago Data Portal — Crimes](https://data.cityofchicago.org/resource/ijzp-q8t2.json)
 - **Dataset API identifier:** `ijzp-q8t2`
 - **Downloader:** `data/download_crime_data.py`
 - **CSV output:** `data/raw/chicago_crimes.csv`
 
-The downloader requests records in batches and writes source fields to CSV before they are loaded into the source table. The dashboard groups source records by crime type and year and counts selected flags and coordinate fields.
+The downloader requests records in batches and writes the source fields to CSV before they are loaded into the source table. The dashboard groups those source records by crime type and year and counts selected flags and coordinate fields.
 
-**Important data distinction:** source-dataset rows are not the same thing as normalized application cases. A source row represents a public reported-incident record; `CASES` is the application's case-management layer. Dashboard totals describe source data, not verified investigative outcomes. The clearly labelled `DEMO` records used in interactive demonstrations are synthetic.
+**Important data distinction:** source-dataset rows are not the same thing as normalized application cases. A source row represents a public reported-incident record; `CASES` is the application's case-management layer. Dashboard totals describe the source data, not verified investigative outcomes. The clearly labelled `DEMO` records used in interactive demonstrations are synthetic.
+
+---
 
 ## Application architecture
 
@@ -153,7 +161,7 @@ Relational tables · constraints · procedures · triggers · views · indexes
 - **Backend:** Python, Flask
 - **Database:** MySQL 8.0
 - **Database driver:** `mysql-connector-python`
-- **Mapping:** Leaflet.js was included in the project design for location pins.
+- **Mapping:** Leaflet.js was included in the project design for location pins
 
 ---
 
@@ -171,12 +179,14 @@ All three members contributed to DBMS design, SQL work, testing and application 
 
 ## Development steps
 
-| Stage | Work |
+The team followed a staged build so that the database and the application could be integrated incrementally.
+
+| Stage | Work completed/planned |
 |---|---|
-| **1. Requirements and design** | Define the investigation workflow, identify entities and relationships, draw the ER model, and plan the schema and constraints. |
+| **1. Requirements and design** | Define the investigation workflow, identify entities and relationships, draw the ER model, plan the schema and constraints. |
 | **2. Core database** | Create tables, keys, junction tables, constraints and initial sample data. |
 | **3. Main modules** | Build case and people management, evidence and forensic records, and investigation activity pages. |
-| **4. Integration** | Connect Flask routes and Jinja2 screens to MySQL; bring the modules into one workflow. |
+| **4. Integration** | Connect the Flask routes and Jinja2 screens to MySQL; bring the modules into one workflow. |
 | **5. Intelligence and reporting** | Add Connection Finder, source-data analytics, queries and location-related views. |
 | **6. DBMS refinement** | Add and test procedures, transactions, triggers, views and indexes. |
 | **7. Testing and review** | Check relationships, test rollback behaviour, verify query results and prepare the demonstration. |
