@@ -29,45 +29,45 @@ The screenshots below show the main screens from the project.
 ### Home and sign-in
 
 <p align="center">
-  <img src="docs/screenshots/01-home-dashboard.jpg" alt="ForensiX home dashboard" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/01-home-dashboard.jpg" alt="ForensiX home dashboard" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/02-login-screen.jpg" alt="ForensiX sign-in screen" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/02-login-screen.jpg" alt="ForensiX sign-in screen" width="100%">
 </p>
 
 ### Case search and records
 
 <p align="center">
-  <img src="docs/screenshots/03-investigation-desk.jpg" alt="Investigation Desk with case filters" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/03-investigation-desk.jpg" alt="Investigation Desk with case filters" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/04-case-results.jpg" alt="Case records table" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/04-case-results.jpg" alt="Case records table" width="100%">
 </p>
 
 ### Case entry and details
 
 <p align="center">
-  <img src="docs/screenshots/07-register-case.jpg" alt="Register a new case form" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/07-register-case.jpg" alt="Register a new case form" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/08-case-details.jpg" alt="Case details page" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/08-case-details.jpg" alt="Case details page" width="100%">
 </p>
 
 ### Analytics and case connections
 
 <p align="center">
-  <img src="docs/screenshots/05-analytics-overview.jpg" alt="Crime analytics overview" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/05-analytics-overview.jpg" alt="Crime analytics overview" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/06-analytics-breakdown.jpg" alt="Crime type and yearly breakdown" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/06-analytics-breakdown.jpg" alt="Crime type and yearly breakdown" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/09-connection-finder.jpg" alt="Connection Finder results" width="100%">
+  <img src="https://raw.githubusercontent.com/Darshpasari09/ForensiX/main/docs/screenshots/09-connection-finder.jpg" alt="Connection Finder results" width="100%">
 </p>
 
 ---
